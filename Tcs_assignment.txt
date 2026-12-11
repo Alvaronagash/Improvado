@@ -1,0 +1,99 @@
+# %% [markdown]
+# # Revision Datasets
+
+# %% [markdown]
+# ## Libraries
+
+# %%
+import pandas as pd 
+import numpy as np
+
+# %% [markdown]
+# ### Import datasets
+
+# %%
+df_facebook = pd.read_csv('c:/Users/PC/Improvado/01_facebook_ads.csv')
+df_google = pd.read_csv('c:/Users/PC/Improvado/02_google_ads.csv')
+df_tiktok = pd.read_csv('c:/Users/PC/Improvado/03_tiktok_ads.csv')
+
+# %% [markdown]
+#  ## Data Exploration
+
+# %%
+df_facebook.info(show_counts=True)
+print()
+print(df_facebook.columns)
+print()
+print('Hay tantas(filas y columnas)=', df_facebook.shape)
+print()
+df_facebook
+
+# %%
+df_google.info(show_counts=True)
+print()
+print(df_google.columns)
+print()
+print('Hay tantas(filas y columnas)=', df_google.shape)
+print()
+df_google
+
+# %%
+df_tiktok.info(show_counts=True)
+print()
+print(df_tiktok.columns)
+print()
+print('Hay tantas(filas y columnas)=', df_tiktok.shape)
+print()
+df_tiktok
+
+# %%
+print('Hay ', df_facebook.duplicated().sum(), 'filas completas duplicadas')
+
+# %%
+df_facebook.isna().sum()
+
+# %%
+print('Hay ', df_google.duplicated().sum(), 'filas completas duplicadas')
+
+# %%
+df_google.isna().sum()
+
+# %%
+print('Hay ', df_tiktok.duplicated().sum(), 'filas completas duplicadas')
+
+# %%
+df_tiktok.isna().sum()
+
+# %% [markdown]
+# ## Add New Columns to the Datasets
+
+# %%
+df_facebook['platform'] = 'Facebook'
+df_google['platform'] = 'Google'
+df_tiktok['platform'] = 'TikTok'
+df_facebook
+
+# %% [markdown]
+# ## Concatenation of the Datasets
+
+# %%
+df_f_g_t = pd.concat([df_facebook, df_google, df_tiktok], ignore_index=True)
+print(df_f_g_t.info())
+df_f_g_t
+
+# %%
+col_platform = df_f_g_t.pop('platform')
+df_f_g_t.insert(1, 'platform', col_platform)
+df_f_g_t
+
+# %%
+df_f_g_t['date'] = pd.to_datetime(df_f_g_t['date'], format='mixed')
+print(df_f_g_t.dtypes)
+
+# %% [markdown]
+# ## Export df_f_g_t to .csv File
+
+# %%
+df_f_g_t.to_csv('facebook_google_tiktok_ads.csv', index=False, encoding='utf-8-sig')
+
+
